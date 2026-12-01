@@ -5,7 +5,7 @@ try:
         line = f.readline()
         while line != "":
             if line not in id_dict:
-                id_dict[line] = 0 
+                id_dict[line] = 1
             else:
                 id_dict[line] += 1
             line = f.readline()
