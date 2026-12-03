@@ -17,6 +17,7 @@ class SquareFinder():
         
         return tree_cords
     
+    
     def find_rectangels(self, tree_cords: dict[int, list[int]]) -> int:
         tree_pairs = {}
         number_of_rectangels = 0
@@ -68,6 +69,53 @@ class SquareFinder():
                 if tree_pos + width in tree_pairs[key]:
                     number_of_squares += 1         
         return number_of_squares
+    
+    
+    def find_squares_rotated(self, tree_cords: dict[int, list[int]]) -> int:
+        for key in tree_cords:
+            trees_row_pos = tree_cords[key]
+            for i in range(len(trees_row_pos) - 1):
+                for j in range(i + 1, len(trees_row_pos)):
+                    tree1 = ()
+                    if self.is_rectangular([]):
+                        break
+                
+                
+                
+    
+    def is_rectangular(self, tree1: tuple[int, int], 
+                            tree2: tuple[int, int], 
+                            tree_cords: dict[int, list[int]]
+                            ) -> tuple[tuple[int, int],...]:
+        quad = [tree1, tree2]
+        width = tree2[1] - tree1[1] 
+        hight = tree2[0] - tree1[0] 
+        for _ in range(2):
+            width, hight = -hight, width
+            y = hight + tree2[0]  
+                    
+            if y in tree_cords:
+                x = width + tree2[1] 
+                              
+                if x in tree_cords[y]:
+                    quad.append((y, x))    
+                    tree1, tree2 = tree2, (y,x)
+                else:
+                    break
+            else:
+                break
+        if len(quad) == 4:
+            return tuple(quad)
+        else:
+            return ()
+        
+                
+
+                
+                
+            
+    
+
         
                 
                 
@@ -75,10 +123,10 @@ class SquareFinder():
     
 mp1 = MapReader()    
 
-sf1 = SquareFinder(mp1.read_map("inputdata.txt"))
+sf1 = SquareFinder(mp1.read_map("test.txt"))
 
 tree_cords = sf1.find_trees()
-print(sf1.find_squares(tree_cords))
+print(sf1.find_squares_rotated(tree_cords))
 
 
 
