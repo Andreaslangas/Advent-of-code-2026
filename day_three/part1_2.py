@@ -9,6 +9,7 @@ class SquareFinder():
         
         for i in range(len(self.tree_map)):
             tree_cords[i] = []
+            
             for j in range(len(self.tree_map[i])):
                 current_square = self.tree_map[i][j]
                 
@@ -57,6 +58,7 @@ class SquareFinder():
             for j in range(len(trees_row_pos) - 1):
                 for k in range(j + 1, len(trees_row_pos)):   
                     pair = (trees_row_pos[j], trees_row_pos[k])
+                    
                     if pair not in tree_pairs:
                         tree_pairs[pair] = set([i])
                     else:
@@ -72,17 +74,25 @@ class SquareFinder():
     
     
     def find_squares_rotated(self, tree_cords: dict[int, list[int]]) -> int:
-        for key in tree_cords:
-            trees_row_pos = tree_cords[key]
-            for i in range(len(trees_row_pos) - 1):
-                for j in range(i + 1, len(trees_row_pos)):
-                    tree1 = ()
-                    if self.is_rectangular([]):
-                        break
+        trees = self.cords_to_list(tree_cords)
+        rectangels = set([])
+        for i in range(len(trees)):
+            for j in range(i + 1, len(trees)):
+                tree1 = trees[i]
+                tree2 = trees[j]
+
+
+                rect = self.is_rectangular(tree1, 
+                                           tree2, 
+                                           tree_cords)
+                
+                if len(rect) == 4:
+                    rectangels.add(rect)
+        #print(rectangels)      
+        return len(rectangels)     
+            
                 
                 
-                
-    
     def is_rectangular(self, tree1: tuple[int, int], 
                             tree2: tuple[int, int], 
                             tree_cords: dict[int, list[int]]
@@ -105,25 +115,22 @@ class SquareFinder():
             else:
                 break
         if len(quad) == 4:
-            return tuple(quad)
+            return tuple(sorted((quad)))
         else:
             return ()
         
-                
-
-                
-                
-            
-    
-
         
-                
-                
-            
+    def cords_to_list(self, tree_cords: dict[int, list[int]]) -> list[tuple[int,int]]:
+        trees = []
+        for y, x_list in sorted(tree_cords.items()):
+            for x in sorted(x_list):
+                trees.append((y,x))
+        return trees
+                              
     
 mp1 = MapReader()    
 
-sf1 = SquareFinder(mp1.read_map("test.txt"))
+sf1 = SquareFinder(mp1.read_map("inputdata.txt"))
 
 tree_cords = sf1.find_trees()
 print(sf1.find_squares_rotated(tree_cords))
